@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-6">
     <UiTitlePage
-      title="Mis unidades"
-      description="Unidades donde figuras como propietario, arrendatario o residente."
+      title="Mis PQRs"
+      description="Peticiones, quejas y reclamos que has radicado y su estado de atención."
     >
       <DuiButton @click="showCreateFrom = true">
         <i class="mdi mdi-plus" />
@@ -45,6 +45,13 @@
         </DuiButton>
       </form>
     </DuiDrawer>
+    <p v-if="loading && !tickets.data.length" class="text-gray-500 dark:text-slate-400">Cargando...</p>
+    <DuiCard v-else-if="!tickets.data.length">
+      <p class="text-center text-gray-500 dark:text-slate-400">
+        <i class="mdi mdi-ticket-outline text-4xl" /><br>
+        Aún no has radicado ningún PQR.
+      </p>
+    </DuiCard>
     <UserTicketsCard v-for="ticket in tickets.data" :key="ticket.id" :ticket="ticket" />
     <DuiPagination
       v-model="filters.page"
@@ -57,7 +64,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import UiTitlePage from '../../../components/Ui/TitlePage.vue'
-import { DuiLabel, DuiSelect, DuiButton, DuiInput, DuiDrawer, useToast, DuiCheckbox, DuiPagination } from '@dronico/droni-kit'
+import { DuiLabel, DuiSelect, DuiButton, DuiInput, DuiDrawer, useToast, DuiCheckbox, DuiPagination, DuiCard } from '@dronico/droni-kit'
 import WysiwygEditor from '../../../components/WysiwygEditor.vue'
 import AttachmentUrlInput from '../../../components/AttachmentUrlInput.vue'
 import UserTicketsCard from '@/components/user/Tickets/Card.vue' 
@@ -110,6 +117,7 @@ async function storeTicket() {
       owners: ['board', 'admin']
     }
     toast.success(`Ticket (${res.data.name}) creado, pronto será revisado.`)
+    getTickets()
   }).catch(e=>{
     console.log(e)
     toast.error('Error al guardar el ticket.')

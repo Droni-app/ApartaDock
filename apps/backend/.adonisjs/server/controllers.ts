@@ -21,6 +21,9 @@ export const controllers = {
     Units: () => import('#controllers/security/units_controller'),
     Visitors: () => import('#controllers/security/visitors_controller'),
   },
+  staff: {
+    Tickets: () => import('#controllers/staff/tickets_controller'),
+  },
   user: {
     Attachments: () => import('#controllers/user/attachments_controller'),
     Authorizations: () => import('#controllers/user/authorizations_controller'),

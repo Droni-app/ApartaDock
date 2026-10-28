@@ -82,6 +82,15 @@ export interface ApiDefinition {
       show: typeof routes['security.units.show']
     }
   }
+  staff: {
+    tickets: {
+      summary: typeof routes['staff.tickets.summary']
+      reply: typeof routes['staff.tickets.reply']
+      index: typeof routes['staff.tickets.index']
+      show: typeof routes['staff.tickets.show']
+      update: typeof routes['staff.tickets.update']
+    }
+  }
   user: {
     enrollments: {
       index: typeof routes['user.enrollments.index']
@@ -119,6 +128,7 @@ export interface ApiDefinition {
       destroy: typeof routes['user.visitors.destroy']
     }
     tickets: {
+      reply: typeof routes['user.tickets.reply']
       index: typeof routes['user.tickets.index']
       store: typeof routes['user.tickets.store']
       show: typeof routes['user.tickets.show']

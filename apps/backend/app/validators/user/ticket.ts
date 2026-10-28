@@ -7,3 +7,8 @@ export const createTicketValidator = vine.create({
   content: vine.string(),
   attachment: vine.string().optional(),
 })
+
+export const replyTicketValidator = vine.create({
+  content: vine.string().trim().minLength(1),
+  attachment: vine.string().trim().nullable().optional(),
+})

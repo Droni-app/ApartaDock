@@ -43,6 +43,7 @@ const { isDark, toggleTheme } = useTheme()
 const isAdmin = computed(() => getAuthUser()?.role === 'admin')
 const isBoard = computed(() => ['board', 'admin'].includes(getAuthUser()?.role ?? ''))
 const isSecurity = computed(() => ['security', 'admin'].includes(getAuthUser()?.role ?? ''))
+const role = computed(() => getAuthUser()?.role ?? '')
 const isUser = computed(() => ['user', 'board', 'admin'].includes(getAuthUser()?.role ?? ''))
 
 const navItems = computed(() => [
@@ -78,6 +79,7 @@ const navItems = computed(() => [
           children: [
             { label: 'Solicitudes de parqueo', to: '/board/parking-requests' },
             { label: 'Documentos', to: '/board/documents' },
+            { label: 'Bandeja de PQRs', to: '/staff/tickets' },
           ],
         },
       ]
@@ -105,6 +107,8 @@ const navItems = computed(() => [
           to: '#',
           children: [
             { label: 'Visitantes', to: '/security/visitors' },
+            // admin already reaches the inbox from the board menu
+            ...(role.value === 'security' ? [{ label: 'Bandeja de PQRs', to: '/staff/tickets' }] : []),
           ],
         },
       ]

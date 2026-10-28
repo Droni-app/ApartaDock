@@ -258,6 +258,36 @@ const routes = {
     tokens: [{"old":"/security/units/:id","type":0,"val":"security","end":""},{"old":"/security/units/:id","type":0,"val":"units","end":""},{"old":"/security/units/:id","type":1,"val":"id","end":""}],
     types: placeholder as Registry['security.units.show']['types'],
   },
+  'staff.tickets.summary': {
+    methods: ["GET","HEAD"],
+    pattern: '/staff/tickets/summary',
+    tokens: [{"old":"/staff/tickets/summary","type":0,"val":"staff","end":""},{"old":"/staff/tickets/summary","type":0,"val":"tickets","end":""},{"old":"/staff/tickets/summary","type":0,"val":"summary","end":""}],
+    types: placeholder as Registry['staff.tickets.summary']['types'],
+  },
+  'staff.tickets.reply': {
+    methods: ["POST"],
+    pattern: '/staff/tickets/:id/replies',
+    tokens: [{"old":"/staff/tickets/:id/replies","type":0,"val":"staff","end":""},{"old":"/staff/tickets/:id/replies","type":0,"val":"tickets","end":""},{"old":"/staff/tickets/:id/replies","type":1,"val":"id","end":""},{"old":"/staff/tickets/:id/replies","type":0,"val":"replies","end":""}],
+    types: placeholder as Registry['staff.tickets.reply']['types'],
+  },
+  'staff.tickets.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/staff/tickets',
+    tokens: [{"old":"/staff/tickets","type":0,"val":"staff","end":""},{"old":"/staff/tickets","type":0,"val":"tickets","end":""}],
+    types: placeholder as Registry['staff.tickets.index']['types'],
+  },
+  'staff.tickets.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/staff/tickets/:id',
+    tokens: [{"old":"/staff/tickets/:id","type":0,"val":"staff","end":""},{"old":"/staff/tickets/:id","type":0,"val":"tickets","end":""},{"old":"/staff/tickets/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['staff.tickets.show']['types'],
+  },
+  'staff.tickets.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/staff/tickets/:id',
+    tokens: [{"old":"/staff/tickets/:id","type":0,"val":"staff","end":""},{"old":"/staff/tickets/:id","type":0,"val":"tickets","end":""},{"old":"/staff/tickets/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['staff.tickets.update']['types'],
+  },
   'user.enrollments.index': {
     methods: ["GET","HEAD"],
     pattern: '/user/enrollments',
@@ -395,6 +425,12 @@ const routes = {
     pattern: '/user/visitors/:id',
     tokens: [{"old":"/user/visitors/:id","type":0,"val":"user","end":""},{"old":"/user/visitors/:id","type":0,"val":"visitors","end":""},{"old":"/user/visitors/:id","type":1,"val":"id","end":""}],
     types: placeholder as Registry['user.visitors.destroy']['types'],
+  },
+  'user.tickets.reply': {
+    methods: ["POST"],
+    pattern: '/user/tickets/:id/replies',
+    tokens: [{"old":"/user/tickets/:id/replies","type":0,"val":"user","end":""},{"old":"/user/tickets/:id/replies","type":0,"val":"tickets","end":""},{"old":"/user/tickets/:id/replies","type":1,"val":"id","end":""},{"old":"/user/tickets/:id/replies","type":0,"val":"replies","end":""}],
+    types: placeholder as Registry['user.tickets.reply']['types'],
   },
   'user.tickets.index': {
     methods: ["GET","HEAD"],

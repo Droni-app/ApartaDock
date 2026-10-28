@@ -81,6 +81,17 @@ router
   .as('security')
   .use([middleware.auth(), middleware.security()])
 
+// Staff routes (admin, board, security): PQR inbox
+router
+  .group(() => {
+    router.get('tickets/summary', [controllers.staff.Tickets, 'summary'])
+    router.post('tickets/:id/replies', [controllers.staff.Tickets, 'reply'])
+    router.resource('tickets', controllers.staff.Tickets).only(['index', 'show', 'update'])
+  })
+  .prefix('staff')
+  .as('staff')
+  .use([middleware.auth(), middleware.staff()])
+
 // User routes
 router
   .group(() => {
@@ -93,6 +104,7 @@ router
     router.resource('documents', controllers.user.Documents).only(['index', 'show'])
     router.resource('authorizations', controllers.user.Authorizations).apiOnly()
     router.resource('visitors', controllers.user.Visitors).only(['index', 'update', 'destroy'])
+    router.post('tickets/:id/replies', [controllers.user.Tickets, 'reply'])
     router.resource('tickets', controllers.user.Tickets).only(['index', 'store', 'show'])
   })
   .prefix('user')

@@ -1,0 +1,12 @@
+@component('emails/layouts/main')
+  <h1>Hola, {{ user.fullName || 'residente' }}!</h1>
+  <p>{{ responderLabel }} respondió tu PQR <strong>#{{ ticket.id }} · {{ ticket.name }}</strong>.</p>
+  @if(statusLabel)
+    <p>El estado de tu PQR cambió a: <strong>{{ statusLabel }}</strong>.</p>
+  @end
+  <p>Para ver la respuesta completa, ingresa a la plataforma:</p>
+  <p><a href="{{ `${appUrl}/user/tickets/${ticket.id}` }}" target="_blank">Ver mi PQR</a></p>
+  <p>Si no puedes hacer clic en el enlace, copia y pega la siguiente URL en tu navegador:</p>
+  <p>{{ `${appUrl}/user/tickets/${ticket.id}` }}</p>
+  <p>Gracias,</p>
+@end

@@ -18,6 +18,23 @@ export interface Ticket {
   createdAt: string;
   updatedAt: string;
   unit: Unit;
+  repliesCount?: number;
+  replies?: TicketReply[];
+}
+
+export interface TicketReply {
+  id: number;
+  ticketId: number;
+  userId: number;
+  content: string;
+  attachment: string | null;
+  createdAt: string;
+  updatedAt: string;
+  user?: {
+    id: number;
+    fullName: string | null;
+    role: string;
+  };
 }
 
 export interface Unit {

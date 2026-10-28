@@ -50,4 +50,5 @@ export const middleware = router.named({
   admin: () => import('#middleware/admin_middleware'),
   board: () => import('#middleware/board_middleware'),
   security: () => import('#middleware/security_middleware'),
+  staff: () => import('#middleware/staff_middleware'),
 })

@@ -46,6 +46,11 @@ export type ScannedRoutes = {
     'security.visitors.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'security.units.index': { paramsTuple?: []; params?: {} }
     'security.units.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.tickets.summary': { paramsTuple?: []; params?: {} }
+    'staff.tickets.reply': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.tickets.index': { paramsTuple?: []; params?: {} }
+    'staff.tickets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.tickets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.enrollments.index': { paramsTuple?: []; params?: {} }
     'user.enrollments.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.vehicles.index': { paramsTuple?: []; params?: {} }
@@ -69,6 +74,7 @@ export type ScannedRoutes = {
     'user.visitors.index': { paramsTuple?: []; params?: {} }
     'user.visitors.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.visitors.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'user.tickets.reply': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.tickets.index': { paramsTuple?: []; params?: {} }
     'user.tickets.store': { paramsTuple?: []; params?: {} }
     'user.tickets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -94,6 +100,9 @@ export type ScannedRoutes = {
     'security.visitors.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'security.units.index': { paramsTuple?: []; params?: {} }
     'security.units.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.tickets.summary': { paramsTuple?: []; params?: {} }
+    'staff.tickets.index': { paramsTuple?: []; params?: {} }
+    'staff.tickets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.enrollments.index': { paramsTuple?: []; params?: {} }
     'user.enrollments.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.vehicles.index': { paramsTuple?: []; params?: {} }
@@ -129,6 +138,9 @@ export type ScannedRoutes = {
     'security.visitors.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'security.units.index': { paramsTuple?: []; params?: {} }
     'security.units.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.tickets.summary': { paramsTuple?: []; params?: {} }
+    'staff.tickets.index': { paramsTuple?: []; params?: {} }
+    'staff.tickets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.enrollments.index': { paramsTuple?: []; params?: {} }
     'user.enrollments.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.vehicles.index': { paramsTuple?: []; params?: {} }
@@ -156,10 +168,12 @@ export type ScannedRoutes = {
     'security.visitors.checkin': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'security.visitors.checkout': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'security.visitors.store': { paramsTuple?: []; params?: {} }
+    'staff.tickets.reply': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.vehicles.store': { paramsTuple?: []; params?: {} }
     'user.attachments.store': { paramsTuple?: []; params?: {} }
     'user.attachments.download': { paramsTuple?: []; params?: {} }
     'user.authorizations.store': { paramsTuple?: []; params?: {} }
+    'user.tickets.reply': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.tickets.store': { paramsTuple?: []; params?: {} }
   }
   PUT: {
@@ -170,6 +184,7 @@ export type ScannedRoutes = {
     'admin.enrollments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'board.parking_requests.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'board.documents.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.tickets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.vehicles.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.attachments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.authorizations.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -181,6 +196,7 @@ export type ScannedRoutes = {
     'admin.enrollments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'board.parking_requests.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'board.documents.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.tickets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.vehicles.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.attachments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.authorizations.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

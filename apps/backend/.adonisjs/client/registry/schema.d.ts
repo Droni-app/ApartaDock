@@ -511,6 +511,66 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/security/units_controller').default['show']>>>
     }
   }
+  'staff.tickets.summary': {
+    methods: ["GET","HEAD"]
+    pattern: '/staff/tickets/summary'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['summary']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['summary']>>>
+    }
+  }
+  'staff.tickets.reply': {
+    methods: ["POST"]
+    pattern: '/staff/tickets/:id/replies'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/staff/ticket').replyTicketValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/staff/ticket').replyTicketValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['reply']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['reply']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'staff.tickets.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/staff/tickets'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['index']>>>
+    }
+  }
+  'staff.tickets.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/staff/tickets/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['show']>>>
+    }
+  }
+  'staff.tickets.update': {
+    methods: ["PUT","PATCH"]
+    pattern: '/staff/tickets/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/staff/ticket').updateTicketValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/staff/ticket').updateTicketValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/staff/tickets_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'user.enrollments.index': {
     methods: ["GET","HEAD"]
     pattern: '/user/enrollments'
@@ -785,6 +845,18 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/user/visitors_controller').default['destroy']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user/visitors_controller').default['destroy']>>>
+    }
+  }
+  'user.tickets.reply': {
+    methods: ["POST"]
+    pattern: '/user/tickets/:id/replies'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/user/ticket').replyTicketValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/user/ticket').replyTicketValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/user/tickets_controller').default['reply']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/user/tickets_controller').default['reply']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'user.tickets.index': {
