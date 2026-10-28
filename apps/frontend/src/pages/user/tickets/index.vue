@@ -4,6 +4,10 @@
       title="Mis PQRs"
       description="Peticiones, quejas y reclamos que has radicado y su estado de atención."
     >
+      <DuiButton to="/user/tickets/help" color="primary" variant="ghost">
+        <i class="mdi mdi-help-circle-outline" />
+        Ayuda
+      </DuiButton>
       <DuiButton @click="showCreateFrom = true">
         <i class="mdi mdi-plus" />
         Nuevo PQR
