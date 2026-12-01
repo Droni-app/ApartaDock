@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { setServiceSuspended } from '../composables/useServiceStatus'
 
 const TOKEN_KEY = 'apartadock_token'
 
@@ -35,3 +36,23 @@ api.interceptors.request.use((config) => {
 
   return config
 })
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 503 && error.response.data?.code === 'SERVICE_SUSPENDED') {
+      setServiceSuspended(true)
+    }
+
+    return Promise.reject(error)
+  }
+)
+
+export async function checkServiceStatus() {
+  try {
+    await api.get('/status')
+    setServiceSuspended(false)
+  } catch {
+    // El interceptor marca la suspensión; otros errores (red, etc.) se ignoran.
+  }
+}
