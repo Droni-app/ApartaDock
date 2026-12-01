@@ -15,6 +15,10 @@ router.get('/', () => {
   return { hello: 'world' }
 })
 
+router.get('status', () => {
+  return { suspended: false }
+})
+
 router
   .group(() => {
     router.post('login', [controllers.Auth, 'login'])

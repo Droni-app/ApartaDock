@@ -20,9 +20,12 @@
         </div>
       </div>
     </DuiAlert>
-    <MainHeader v-if="isAuthenticated" />
-    <RouterView class="py-6 px-4 container mx-auto" />
-    <footer class="mt-6 border-t border-slate-200 dark:border-white/10">
+    <ServiceSuspended v-if="suspended" />
+    <template v-else>
+      <MainHeader v-if="isAuthenticated" />
+      <RouterView class="py-6 px-4 container mx-auto" />
+    </template>
+    <footer v-if="!suspended" class="mt-6 border-t border-slate-200 dark:border-white/10">
       <p class="container mx-auto px-4 py-6 text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
         Política de privacidad y términos de uso: <a href="/legal/policy.html" target="_blank" class="font-medium text-primary dark:text-primary-400 hover:underline">Consulta aquí</a>.<br />
         &copy; 2026 ApartaDock. Realizado con ❤️ y mucho café por el equipo de <a href="https://droni.co" target="_blank" class="font-medium text-primary dark:text-primary-400 hover:underline">Droni.co</a> | v {{ version }} ·
@@ -36,6 +39,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import MainHeader from './components/MainHeader.vue'
+import ServiceSuspended from './components/ServiceSuspended.vue'
+import { useServiceStatus } from './composables/useServiceStatus'
+import { checkServiceStatus } from './services/api'
 import { useAuth } from './composables/useAuth'
 import { useTheme } from './composables/useTheme'
 import { DuiAlert, DuiButton, DuiToast } from '@dronico/droni-kit'
@@ -43,6 +49,8 @@ import { usePwaUpdate } from './composables/usePwaUpdate'
 import { version } from '../package.json'
 
 const { user } = useAuth()
+const { suspended } = useServiceStatus()
+checkServiceStatus()
 useTheme()
 const { needRefresh, updateServiceWorker } = usePwaUpdate()
 const isUpdating = ref(false)
