@@ -40,7 +40,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error?.response?.status === 503 && error.response.data?.code === 'SERVICE_SUSPENDED') {
+    if (error?.response?.status === 423 && error.response.data?.code === 'SERVICE_SUSPENDED') {
       setServiceSuspended(true)
     }
 
